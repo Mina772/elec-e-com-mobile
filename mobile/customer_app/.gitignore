@@ -1,0 +1,16 @@
+# Flutter/Dart
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+pubspec.lock
+
+# Platform folders are generated with `flutter create .`
+# (commit them once generated if you customize them)
+
+# Signing / secrets
+android/key.properties
+*.keystore
+*.jks
+.env

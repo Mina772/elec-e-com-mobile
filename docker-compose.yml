@@ -1,0 +1,36 @@
+# Local development stack — DO NOT use these credentials in production.
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    ports:
+      - "5000:5000"
+    environment:
+      NODE_ENV: development
+      PORT: 5000
+      MONGODB_URI: mongodb://mongo:27017/electromart
+      APP_URL: http://localhost:5000
+    env_file:
+      - ./backend/.env  # holds JWT_* and PAYMOB_* secrets (never committed)
+    volumes:
+      - api_uploads:/app/uploads
+
+volumes:
+  mongo_data:
+  api_uploads:
